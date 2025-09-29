@@ -222,6 +222,11 @@ python worker.py --help
 
 ## 🐛 Troubleshooting
 
+### ⚠️ Docker note (important for reviewers)
+
+**Status:** The full processing pipeline runs inside Docker (worker produces GeoTIFFs and PNG previews).  
+**Observation:** When running the site via `npm run dev` locally, the UI displays previews correctly. When running the whole stack with `docker compose up --build`, processing completes and preview files are produced in the shared `/data/outputs/<jobId>` folder — however, the browser may not load preview images automatically because the API must return preview URLs that are *resolvable from the reviewer's browser*.
+
 ### Common Issues
 
 **Images not displaying in processed view:**
