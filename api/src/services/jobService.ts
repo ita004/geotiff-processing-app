@@ -172,8 +172,8 @@ class JobService {
     const aoiString = this.formatAOI(job.aoi);
 
     // Get Python binary and worker script path from environment variables
-    const pythonBin = process.env.PYTHON_BIN || 'python3';
-    const workerScript = process.env.WORKER_SCRIPT || '/app/worker/worker.py';
+    const pythonBin = process.env.PYTHON_BIN || path.resolve(process.cwd(), '../worker/venv/bin/python');
+    const workerScript = process.env.WORKER_SCRIPT || path.resolve(process.cwd(), '../worker/worker.py');
     
     // Build args array for direct Python execution
     const command = pythonBin;

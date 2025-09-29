@@ -165,26 +165,70 @@ We use **phase cross-correlation** from scikit-image for deterministic image ali
 
 This method works well for images with similar content and moderate geometric differences.
 
-## 🛠 Development
+## 🔧 Development
 
-### Frontend Development
+### Complete Local Setup
+
+Follow these steps to run the entire application stack locally:
+
+1. **Set up the frontend**:
+   ```bash
+   cd web
+   npm install
+   npm run dev
+   ```
+   This will start the frontend at http://localhost:5173
+
+2. **Set up the backend API**:
+   ```bash
+   cd api
+   npm install
+   npm run dev
+   ```
+   This will start the API server at http://localhost:8080
+
+3. **Set up the Python worker with virtual environment**:
+   ```bash
+   cd worker
+   python3 -m venv venv
+   source venv/bin/activate
+   pip install -r requirements.txt
+   ```
+
+4. **Verify worker installation**:
+   ```bash
+   # Make sure you're in the worker directory with venv activated
+   python worker.py --help
+   ```
+
+5. **Configure API to use local worker**:
+   The API is configured to automatically use the local virtual environment's Python executable. If you encounter any issues, check that the paths in `api/src/services/jobService.ts` are correctly pointing to your virtual environment.
+
+### Individual Component Development
+
+#### Frontend Development
 ```bash
 cd web
 npm install
 npm run dev
 ```
 
-### Backend Development
+#### Backend Development
 ```bash
 cd api
 npm install
 npm run dev
 ```
 
-### Worker Development
+#### Worker Development
 ```bash
 cd worker
+# Create and activate virtual environment if not already done
+python3 -m venv venv
+source venv/bin/activate
+# Install dependencies
 pip install -r requirements.txt
+# Test the worker
 python worker.py --help
 ```
 
